@@ -1,0 +1,67 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} - Product Details{% endblock %}
+
+{% block meta_description %}{{ product.description|truncatewords:25 }}{% endblock %}
+
+{% block content %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": "{{ product.name }}",
+  "image": [
+    {% for image_url in image_urls %}
+      "{{ image_url }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+   ],
+  "description": "{{ product.description }}",
+  "sku": "{{ product.id }}",
+  "brand": {
+    "@type": "Brand",
+    "name": "Industrial Lighting"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "{{ product_url }}",
+    "priceCurrency": "USD",
+    "price": "0",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<div class="row">
+    <div class="col-md-6">
+        {% if product.images.all %}
+            <div id="productCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    {% for image in product.images.all %}
+                    <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                        <img src="{{ image.image.url }}" class="d-block w-100" alt="{{ product.name }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        {% endif %}
+    </div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="lead">Category: <a href="{% url 'store:product_list' product.category.slug %}">{{ product.category.name }}</a></p>
+        <hr>
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+        <hr>
+        <h3>Specifications</h3>
+        <p>{{ product.specifications }}</p>
+    </div>
+</div>
+{% endblock %}

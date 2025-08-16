@@ -1,0 +1,32 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Home - Industrial Lighting{% endblock %}
+
+{% block meta_description %}Welcome to our website. We provide high-quality flameproof and non-flameproof lighting, switchgear, fans, and other industrial products.{% endblock %}
+
+{% block content %}
+<div class="px-4 py-5 my-5 text-center">
+    <h1 class="display-5 fw-bold">Industrial Lighting Solutions</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">Welcome to our website. We provide high-quality flameproof and non-flameproof lighting, switchgear, fans, and other industrial products.</p>
+    </div>
+</div>
+
+<div class="row">
+    <h2 class="mb-4">Featured Products</h2>
+    {% for product in featured_products %}
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            {% if product.images.first %}
+            <img src="{{ product.images.first.image.url }}" class="card-img-top" alt="{{ product.name }}">
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+                <a href="{% url 'store:product_detail' product.slug %}" class="btn btn-primary">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
